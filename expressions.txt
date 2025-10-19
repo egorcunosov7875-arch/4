@@ -1,0 +1,42 @@
+import java.util.function.Predicate;
+
+public class LambdaExpressions {
+    public static void main(String[] args) {
+
+        Printable printable = () -> System.out.println("Hello from Printable!");
+        printable.print();
+
+
+        Predicate<String> notNullPredicate = s -> s != null;
+
+        Predicate<String> notEmptyPredicate = s -> !s.isEmpty();
+
+        Predicate<String> notNullAndNotEmpty = notNullPredicate.and(notEmptyPredicate);
+
+        String testString1 = "Test";
+        String testString2 = "";
+        String testString3 = null;
+
+        System.out.println("\nПроверка строк:");
+        System.out.println("'" + testString1 + "' - не null и не пуста: " + notNullAndNotEmpty.test(testString1));
+        System.out.println("'" + testString2 + "' - не null и не пуста: " + notNullAndNotEmpty.test(testString2));
+        System.out.println("'" + testString3 + "' - не null и не пуста: " + notNullAndNotEmpty.test(testString3));
+
+        Predicate<String> startsWithJorN = s -> s.startsWith("J") || s.startsWith("N");
+        Predicate<String> endsWithA = s -> s.endsWith("A");
+
+        Predicate<String> jOrNAndEndsWithA = startsWithJorN.and(endsWithA);
+
+        String[] testStrings = {"JAVA", "NATA", "PYTHON", "JAVASCRIPT", "NOVA", "C++"};
+
+        System.out.println("\nПроверка строк на начало с J или N и окончание на A:");
+        for (String str : testStrings) {
+            System.out.println("'" + str + "' - соответствует условию: " + jOrNAndEndsWithA.test(str));
+        }
+    }
+}
+
+@FunctionalInterface
+interface Printable {
+    void print();
+}

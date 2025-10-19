@@ -1,0 +1,48 @@
+import java.lang.annotation.;
+import java.lang.reflect.Method;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.METHOD})
+@interface DeprecatedEx {
+    String message();
+}
+
+class DeprecationChecker {
+
+    public static void checkClass(Class clazz) {
+         Проверяем класс
+        if (clazz.isAnnotationPresent(DeprecatedEx.class)) {
+            DeprecatedEx ann = clazz.getAnnotation(DeprecatedEx.class);
+            System.out.println(! класс ' + clazz.getSimpleName() +
+                    ' устарел – альтернатива ' + ann.message() + ');
+        }
+
+         Проверяем методы
+        for (Method method  clazz.getDeclaredMethods()) {
+            if (method.isAnnotationPresent(DeprecatedEx.class)) {
+                DeprecatedEx ann = method.getAnnotation(DeprecatedEx.class);
+                System.out.println(! метод ' + method.getName() +
+                        ' устарел – альтернатива ' + ann.message() + ');
+            }
+        }
+    }
+}
+
+ Примеры использования
+@DeprecatedEx(message = Используйте NewService)
+class OldService {
+
+    @DeprecatedEx(message = Замените на processData())
+    public void handleData() {}
+
+    @DeprecatedEx(message = Используйте calculateAdvanced())
+    public void calculate() {}
+
+    public void validMethod() {}  Не устарел
+}
+
+public class Main {
+    public static void main(String[] args) {
+        DeprecationChecker.checkClass(OldService.class);
+    }
+}
